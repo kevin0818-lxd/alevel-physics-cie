@@ -9,9 +9,8 @@ __pycache__/
 data/raw/
 data/questions.jsonl
 
-# Training checkpoints (keep only final adapter)
-adapters/*_adapters.safetensors
-!adapters/adapters.safetensors
+# Training checkpoints (keep only final 28MB adapter)
+adapters/0*_adapters.safetensors
 
 # OS
 .DS_Store
