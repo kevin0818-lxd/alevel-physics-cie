@@ -25,7 +25,7 @@ mask_prompt: true
 
 # Training
 batch_size: 1
-iters: 1000
+iters: 1500
 learning_rate: 1.0e-5
 val_batches: 25
 steps_per_report: 10

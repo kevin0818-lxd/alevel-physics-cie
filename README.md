@@ -71,7 +71,8 @@ alevel-physics-cie/
 ├── skill/
 │   ├── SKILL.md              # Skill definition (Codex/Clawhub)
 │   ├── scripts/
-│   │   └── inference.py      # Standalone inference CLI & library
+│   │   ├── inference.py      # Standalone inference CLI & library
+│   │   └── adversarial_eval.py # Adversarial robustness evaluation
 │   └── references/
 │       ├── training.md       # Full pipeline documentation
 │       └── answer_template_format.md
@@ -101,6 +102,29 @@ python -m scraper.extract_questions        # Extract text questions
 python scripts/build_sft.py --teacher-mode deepseek --max-samples 500
 python3 -m mlx_lm.lora --config configs/train_qwen35_4b.yaml --train
 ```
+
+## Robustness Evaluation
+
+Test the model's adversarial robustness using three physics-adapted attack strategies (adapted from [Xie et al. 2024](https://arxiv.org/abs/2402.17916)):
+
+```bash
+# Run all three strategies on the validation set
+python skill/scripts/adversarial_eval.py
+
+# Run only numeric perturbation with 5 variants on 10 questions
+python skill/scripts/adversarial_eval.py --strategies numeric --variants 5 --max-questions 10
+
+# Run specific strategies
+python skill/scripts/adversarial_eval.py --strategies numeric,context,type
+```
+
+| Strategy | Attack | What it tests |
+|----------|--------|---------------|
+| `numeric` | M3-style value perturbation with physics constraints | Formula selection stability under changed numbers |
+| `context` | Swap surface-level objects (ball/stone, car/truck) | Physics invariance to scenario wording |
+| `type` | Swap action verbs (explain/describe, calculate/estimate) | Question-type classification accuracy |
+
+Reports OA (Original Accuracy), AA (Adversarial Accuracy), and ASR (Attack Success Rate) per strategy, saved to `data/eval/adversarial_report.json`.
 
 ## Requirements
 

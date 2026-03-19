@@ -51,8 +51,20 @@ python scripts/run_full_pipeline.py --teacher deepseek
 
 See `references/training.md` for the full pipeline details.
 
+## Adversarial Robustness Evaluation
+
+Test the model's robustness using three physics-adapted attack strategies from Xie et al. (2024):
+
+```bash
+python skill/scripts/adversarial_eval.py
+python skill/scripts/adversarial_eval.py --strategies numeric --variants 5 --max-questions 10
+```
+
+Reports OA (Original Accuracy), AA (Adversarial Accuracy), and ASR (Attack Success Rate) per strategy.
+
 ## References
 
 - `references/training.md` — Full scraping, extraction, SFT, and training pipeline
 - `references/answer_template_format.md` — Detailed output format specification
 - `scripts/inference.py` — Standalone inference script
+- `scripts/adversarial_eval.py` — Adversarial robustness evaluation (numeric perturbation, context swap, question-type adversarial)
