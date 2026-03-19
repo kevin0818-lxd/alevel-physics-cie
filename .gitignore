@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.egg-info/
+
+# Data (too large for git — rebuild with pipeline)
+data/raw/
+data/questions.jsonl
+
+# Training checkpoints (keep only final adapter)
+adapters/*_adapters.safetensors
+!adapters/adapters.safetensors
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Env
+.env
